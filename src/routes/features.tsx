@@ -262,18 +262,18 @@ function Features() {
 
       {AREAS.map((a, i) => <AreaSection key={a.id} area={a} flip={i % 2 === 1} />)}
 
-      <section aria-labelledby="workspace-features-title" className="op-ember flex flex-col gap-6 rounded-[24px] p-6 sm:p-10">
+      <section aria-labelledby="workspace-features-title" className="op-ember op-ember-soft flex flex-col gap-6 rounded-[24px] p-6 sm:p-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 id="workspace-features-title" className="op-display m-0 mt-3 text-[30px] leading-tight font-bold tracking-[-0.02em] sm:text-[36px]">More you can do</h2>
           </div>
           <Link to="/roadmap" className={`${sitePrimary} w-full sm:w-fit`}>Explore workspace features</Link>
         </div>
-        <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[420px]:grid-cols-2 lg:grid-cols-5">
+        <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {WORKSPACE_FEATURES.map((s) => (
-            <li key={s.title} className="flex items-center gap-3 rounded-[20px] bg-white/8 p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+            <li key={s.title} className="op-ember-card flex items-center gap-3 rounded-[20px] p-4">
               <Glyph d={ICON[s.icon]} tone="dark" size={36} />
-              <span className="text-[14px] font-semibold">{s.title}</span>
+              <span className="text-[15px] leading-snug font-semibold">{s.title}</span>
             </li>
           ))}
         </ul>

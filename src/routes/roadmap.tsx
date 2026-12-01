@@ -97,16 +97,16 @@ function Roadmap() {
         </div>
       </section>
 
-      <section id="workspace" aria-labelledby="workspace-title" className="op-ember flex scroll-mt-24 flex-col gap-5 rounded-[24px] p-6 sm:p-8">
+      <section id="workspace" aria-labelledby="workspace-title" className="op-ember op-ember-soft flex scroll-mt-24 flex-col gap-5 rounded-[24px] p-6 sm:p-8">
         <div className="flex items-center gap-3">
           <h2 id="workspace-title" className="op-display m-0 text-[28px] font-bold tracking-[-0.02em]">Workspace and reseller tools</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {WORKSPACE.map((s) => (
-            <div key={s.title} className="flex flex-col gap-3 rounded-[20px] bg-white/8 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+            <div key={s.title} className="op-ember-card flex flex-col gap-3 rounded-[20px] p-5">
               <Glyph d={ICON[s.icon]} tone="dark" size={38} />
               <h3 className="m-0 text-[17px] font-semibold">{s.title}</h3>
-              <p className="m-0 text-[14px] leading-relaxed text-[#D6CCC6]">{s.text}</p>
+              <p className="m-0 text-[16px] leading-relaxed text-[#EDE3DC]">{s.text}</p>
             </div>
           ))}
         </div>
