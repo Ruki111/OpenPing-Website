@@ -17,7 +17,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "A self-hosted WhatsApp workspace on the official Cloud API: campaigns, a shared inbox, contacts and templates. Apache 2.0 licensed.",
+          "A WhatsApp workspace for campaigns, a shared inbox, contacts, templates and keyword automation on Meta's official Cloud API.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "OpenPing" },

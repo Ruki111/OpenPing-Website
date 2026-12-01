@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 
 import { seo } from "@/lib/seo"
-import { SiteLayout, SoonChip, sitePrimary } from "@/components/site"
+import { SiteLayout, sitePrimary } from "@/components/site"
 import { CampaignsCard, ContactsCard, Glyph, ICON, InboxCard, TemplatesCard, type IconName } from "@/components/site-cards"
 
 export const Route = createFileRoute("/features")({
@@ -11,12 +11,11 @@ export const Route = createFileRoute("/features")({
       path: "/features",
       title: "Features · WhatsApp broadcasts, inbox and contacts | OpenPing",
       description:
-        "Scheduled WhatsApp template broadcasts, a live shared inbox, CSV and Excel contact imports with opt-outs, Meta template approval and delivery reports.",
+        "Explore OpenPing’s scheduled WhatsApp campaigns, shared inbox, contact imports, template management, and keyword automation.",
     }),
   component: Features,
 })
 
-// Everything on this page exists in the app today; planned work is in the On the way strip and /roadmap.
 // The small visuals in each card are drawings of the UI, never figures.
 
 // --- tiny drawings used inside capability cards ---------------------------------------------
@@ -125,7 +124,7 @@ const AREAS: Area[] = [
       { icon: "users", title: "Pick your audience", text: "Everyone in an imported file, or contacts you tick by hand.", visual: <Chips items={["Imported file", "Picked contacts"]} /> },
       { icon: "braces", title: "Personal variables", text: "Fill {{1}} or {{name}} per person from contact fields or file columns." },
       { icon: "clip", title: "Media headers", text: "Attach an image, video or document once for the whole send." },
-      { icon: "clock", title: "Full control", text: "Schedule for later, then pause, resume or cancel while it runs.", visual: <Chips items={["Schedule", "Pause", "Resume", "Cancel"]} /> },
+      { icon: "clock", title: "Full control", text: "Schedule a campaign for later, pause an active send, resume pending messages or cancel what hasn’t sent.", visual: <Chips items={["Schedule", "Pause", "Resume", "Cancel"]} /> },
       { icon: "chart", title: "Per-recipient reports", text: "Every person's status with Meta's own error reasons, and CSV export.", visual: <Bar />, wide: true },
       { icon: "gauge", title: "Daily limit aware", text: "Wait for room under Meta's limit, or send to as many as fit.", visual: <Meter /> },
     ],
@@ -134,15 +133,15 @@ const AREAS: Area[] = [
     id: "inbox",
     n: "02",
     title: "Shared inbox",
-    lead: "Every customer reply in one live list your whole team can work from.",
+    lead: "Follow incoming WhatsApp conversations with the people who have inbox access.",
     icon: "inbox",
     card: <InboxCard bare />,
     caps: [
-      { icon: "bolt", title: "Live, not refreshed", text: "New messages and status changes stream in over WebSockets." },
-      { icon: "timer", title: "Reply window", text: "See how long you can still reply freely before a template is needed.", visual: <Session /> },
-      { icon: "reply", title: "Reply your way", text: "Text, attachments, quotes, or an approved template with a live preview.", wide: true, visual: <Chips items={["Text", "Image", "Document", "Template"]} /> },
+      { icon: "bolt", title: "Live updates", text: "New messages and delivery updates appear as they arrive." },
+      { icon: "timer", title: "Reply window", text: "See whether the 24-hour reply window is open or an approved template is required.", visual: <Session /> },
+      { icon: "search", title: "Find conversations", text: "Search by name or number and filter to unread conversations.", wide: true, visual: <Chips items={["Search", "Unread"]} /> },
       { icon: "layers", title: "Full context", text: "Campaign messages sit inside each thread, next to the replies." },
-      { icon: "check", title: "Delivery ticks", text: "Sent, delivered and read on what you send; failed sends say why.", visual: <Ticks /> },
+      { icon: "check", title: "Delivery ticks", text: "See sent, delivered and read receipts for outgoing messages, plus failure details when available.", visual: <Ticks /> },
     ],
   },
   {
@@ -153,10 +152,10 @@ const AREAS: Area[] = [
     icon: "contacts",
     card: <ContactsCard bare />,
     caps: [
-      { icon: "upload", title: "CSV and Excel imports", text: "Map your columns to contact fields; big files import in the background.", visual: <Mapping />, wide: true },
-      { icon: "merge", title: "No duplicates", text: "The same phone number always resolves to one contact." },
-      { icon: "stop", title: "Consent handled", text: "STOP replies and manual opt-outs are skipped on every send.", visual: <Status items={[["Subscribed", OK], ["Opted out", NO]]} /> },
-      { icon: "search", title: "Find and act", text: "Search by name or number, then message them or add them to a campaign." },
+      { icon: "upload", title: "CSV and Excel imports", text: "Map spreadsheet columns to contact fields and import rows in the background.", visual: <Mapping />, wide: true },
+      { icon: "merge", title: "No duplicates", text: "Imports deduplicate contacts by phone number." },
+      { icon: "stop", title: "Campaign opt-outs", text: "Campaigns skip contacts who opted out manually or by replying STOP.", visual: <Status items={[["Subscribed", OK], ["Opted out", NO]]} /> },
+      { icon: "search", title: "Custom contact fields", text: "Record details such as a plan or renewal date, then filter your contact list by those fields." },
       { icon: "bell", title: "WhatsApp opt-outs", text: "People who stop marketing inside WhatsApp are left out of marketing sends." },
     ],
   },
@@ -170,19 +169,19 @@ const AREAS: Area[] = [
     caps: [
       { icon: "phone", title: "Live phone preview", text: "Build header, body, footer and buttons and see the message as it will arrive." },
       { icon: "braces", title: "Checked variables", text: "Numbered or named placeholders, validated before you submit." },
-      { icon: "check", title: "Meta review", text: "Submit in one click; approvals, rejections and quality arrive on their own.", visual: <Status items={[["Approved", OK], ["In review", WAIT], ["Rejected", NO]]} />, wide: true },
-      { icon: "sync", title: "Two-way sync", text: "Import templates you made elsewhere in your Meta account." },
+      { icon: "check", title: "Meta review", text: "Submit templates for approval and track Meta’s review status.", visual: <Status items={[["Approved", OK], ["In review", WAIT], ["Rejected", NO]]} />, wide: true },
+      { icon: "sync", title: "Sync from Meta", text: "Import templates you made elsewhere in your Meta account." },
       { icon: "gauge", title: "Quality ratings", text: "Meta's quality rating for each template, so you spot problems early.", visual: <Quality /> },
     ],
   },
 ]
 
-const SOON: { icon: IconName; title: string }[] = [
-  { icon: "flow", title: "Automation flows" },
-  { icon: "camera", title: "Instagram DMs" },
-  { icon: "users", title: "Team assignment" },
-  { icon: "code", title: "Public API and SDK" },
-  { icon: "mcp", title: "MCP server" },
+const WORKSPACE_FEATURES: { icon: IconName; title: string }[] = [
+  { icon: "flow", title: "Keyword automation" },
+  { icon: "phone", title: "Multiple WhatsApp numbers" },
+  { icon: "users", title: "Custom team roles" },
+  { icon: "tag", title: "Custom contact fields" },
+  { icon: "globe", title: "Reseller branding" },
 ]
 
 // --- page ----------------------------------------------------------------------------------------
@@ -245,17 +244,16 @@ function Features() {
     <SiteLayout>
       <section className="grid gap-3 lg:grid-cols-12">
         <div className="flex flex-col justify-between gap-8 rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10 lg:col-span-6">
-          <span className="w-fit rounded-2xl bg-[var(--op-card)] px-3 py-1.5 text-[12px] font-semibold text-[var(--op-ink-3)] shadow-[0_0_0_1px_var(--op-line)] sm:rounded-full">Features · all shipping today</span>
+          <span className="w-fit rounded-2xl bg-[var(--op-card)] px-3 py-1.5 text-[12px] font-semibold text-[var(--op-ink-3)] shadow-[0_0_0_1px_var(--op-line)] sm:rounded-full">WhatsApp features</span>
           <div>
             <h1 className="op-display m-0 text-[40px] leading-[1.04] font-bold tracking-[-0.035em] text-balance min-[400px]:text-[46px] sm:text-[58px]">
-              Four tools, <span className="text-[#C2410C]">one WhatsApp loop.</span>
+              One workspace <span className="text-[#C2410C]">for WhatsApp.</span>
             </h1>
             <p className="m-0 mt-5 max-w-lg text-[17px] leading-relaxed text-[var(--op-ink-3)]">
-              Campaigns to reach people, an inbox to talk to them, contacts to keep track of them, and templates to get your messages
-              approved.
+              Send campaigns, follow conversations, manage contacts and submit message templates for Meta approval.
             </p>
           </div>
-          <Link to="/developers" className={`${sitePrimary} w-full sm:w-fit`}>Self-host OpenPing</Link>
+          <Link to="/developers" className={`${sitePrimary} w-full sm:w-fit`}>Connect WhatsApp</Link>
         </div>
         <nav aria-label="Jump to a feature" className="grid grid-cols-2 gap-3 lg:col-span-6">
           {AREAS.map((a, i) => <JumpTile key={a.id} area={a} i={i} />)}
@@ -264,16 +262,15 @@ function Features() {
 
       {AREAS.map((a, i) => <AreaSection key={a.id} area={a} flip={i % 2 === 1} />)}
 
-      <section aria-labelledby="soon-title" className="op-ember flex flex-col gap-6 rounded-[24px] p-6 sm:p-10">
+      <section aria-labelledby="workspace-features-title" className="op-ember flex flex-col gap-6 rounded-[24px] p-6 sm:p-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="w-fit"><SoonChip /></span>
-            <h2 id="soon-title" className="op-display m-0 mt-3 text-[30px] leading-tight font-bold tracking-[-0.02em] sm:text-[36px]">On the way</h2>
+            <h2 id="workspace-features-title" className="op-display m-0 mt-3 text-[30px] leading-tight font-bold tracking-[-0.02em] sm:text-[36px]">More you can do</h2>
           </div>
-          <Link to="/roadmap" className={`${sitePrimary} w-full sm:w-fit`}>See the roadmap</Link>
+          <Link to="/roadmap" className={`${sitePrimary} w-full sm:w-fit`}>Explore workspace features</Link>
         </div>
         <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[420px]:grid-cols-2 lg:grid-cols-5">
-          {SOON.map((s) => (
+          {WORKSPACE_FEATURES.map((s) => (
             <li key={s.title} className="flex items-center gap-3 rounded-[20px] bg-white/8 p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
               <Glyph d={ICON[s.icon]} tone="dark" size={36} />
               <span className="text-[14px] font-semibold">{s.title}</span>

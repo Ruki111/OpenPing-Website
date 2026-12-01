@@ -8,8 +8,8 @@ import { ThemeToggle } from "@/components/theme-toggle"
 
 const NAV = [
   { to: "/features", label: "Features" },
-  { to: "/developers", label: "Developers" },
-  { to: "/roadmap", label: "Roadmap" },
+  { to: "/developers", label: "Setup" },
+  { to: "/roadmap", label: "What’s available" },
 ] as const
 
 export const sitePrimary =
@@ -38,7 +38,7 @@ function SiteHeader() {
           Sign in
         </a>
         <Link to="/developers" className="inline-flex min-h-10 items-center rounded-full bg-[#C2410C] px-3 text-[13px] font-semibold whitespace-nowrap text-white no-underline min-[360px]:px-4 min-[360px]:text-sm">
-          Self-host it
+          Connect WhatsApp
         </Link>
         {/* Native disclosure for the phone menu; no JS state needed. */}
         <details className="relative md:hidden">
@@ -70,18 +70,18 @@ function SiteFooter() {
           <span className="op-display text-base font-bold tracking-[-0.035em]">OpenPing</span>
         </Link>
         <p className="m-0 text-[13px] leading-relaxed text-[var(--op-muted)]">
-          A self-hosted WhatsApp workspace on the official Cloud API. Apache 2.0 licensed.
+          A WhatsApp workspace for campaigns, conversations and automation, built on Meta’s official Cloud API.
         </p>
       </div>
       <div className="flex gap-12 text-sm">
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-[var(--op-muted)]">Product</span>
           <Link to="/features" className="text-[var(--op-ink)] no-underline hover:underline">Features</Link>
-          <Link to="/roadmap" className="text-[var(--op-ink)] no-underline hover:underline">Roadmap</Link>
+          <Link to="/roadmap" className="text-[var(--op-ink)] no-underline hover:underline">What’s available</Link>
         </div>
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-semibold text-[var(--op-muted)]">Run it</span>
-          <Link to="/developers" className="text-[var(--op-ink)] no-underline hover:underline">Self-hosting</Link>
+          <span className="text-xs font-semibold text-[var(--op-muted)]">Get started</span>
+          <Link to="/developers" className="text-[var(--op-ink)] no-underline hover:underline">WhatsApp setup</Link>
           <a href={LOGIN_URL} className="text-[var(--op-ink)] no-underline hover:underline">Sign in</a>
         </div>
       </div>
@@ -111,8 +111,4 @@ export function Panel({ tone = "light", className = "", children, ...rest }: { t
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="m-0 mb-3 text-[13px] font-semibold text-[#C2410C]">{children}</p>
-}
-
-export function SoonChip() {
-  return <span className="rounded-md bg-[var(--op-peach)] px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-[var(--op-rust)]">Coming soon</span>
 }

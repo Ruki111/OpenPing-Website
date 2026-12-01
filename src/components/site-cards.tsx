@@ -41,7 +41,7 @@ export function CampaignsCard({ more = true, bare = false, className = "" }: { m
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className={h3}>Campaigns</h3>
-            <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[var(--op-peach)]">Send approved templates to thousands, now or on a schedule.</p>
+            <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-[var(--op-peach)]">Send approved templates to selected contacts, now or on a schedule.</p>
           </div>
           <More hash={more ? "campaigns" : ""} light />
         </div>
@@ -72,7 +72,7 @@ export function InboxCard({ more = true, bare = false, className = "" }: { more?
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className={h3}>Shared inbox</h3>
-            <p className={sub}>Every reply, live, for the whole team.</p>
+            <p className={sub}>Follow live conversations with your team.</p>
           </div>
           <More hash={more ? "inbox" : ""} />
         </div>
@@ -85,11 +85,11 @@ export function InboxCard({ more = true, bare = false, className = "" }: { more?
         </div>
         <span className="self-center rounded-full border border-[var(--op-line)] bg-[var(--op-card)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--op-ink-3)]">Today</span>
         <p className="m-0 max-w-[78%] self-start rounded-[18px_18px_18px_6px] bg-[var(--op-bubble)] px-3 py-2">Hi! Is the offer still on?</p>
-        <p className="m-0 max-w-[78%] self-end rounded-[18px_18px_6px_18px] bg-[linear-gradient(150deg,#C8470B,var(--op-rust))] px-3 py-2 text-white">Yes, until Sunday. Want the link?</p>
+        <p className="m-0 max-w-[78%] self-end rounded-[18px_18px_6px_18px] bg-[linear-gradient(150deg,#C8470B,var(--op-rust))] px-3 py-2 text-white">Our weekend offer is live until Sunday.</p>
         <div className="mt-auto flex items-center gap-2 rounded-full border border-[var(--op-line-3)] bg-[var(--op-card)] py-1 pr-1 pl-3.5">
-          <span className="flex-1 text-[12px] text-[var(--op-muted-2)]">Write a reply…</span>
+          <span className="flex-1 text-[12px] text-[var(--op-muted-2)]">Conversation history</span>
           <span className="flex size-7 items-center justify-center rounded-full bg-[#C2410C]">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--op-card)"><path d="M3.5 11.2 20 4l-6.6 16.3-2.6-6.9z" /></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--op-card)"><path d="M4 5h16v3H4zm0 5.5h16v3H4zM4 16h11v3H4z" /></svg>
           </span>
         </div>
       </div>
@@ -160,7 +160,7 @@ export function TemplatesCard({ more = true, bare = false, className = "" }: { m
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className={h3}>Templates</h3>
-            <p className={sub}>Build, preview, and get approved by Meta.</p>
+            <p className={sub}>Build and preview templates, then submit them to Meta for review.</p>
           </div>
           <More hash={more ? "templates" : ""} />
         </div>
@@ -183,28 +183,28 @@ function Chip({ children }: { children: string }) {
   return <span className="rounded bg-[var(--op-peach)] px-1 font-mono text-[11px] text-[var(--op-rust)]">{children}</span>
 }
 
-export function SelfHostCard({ className = "" }: { className?: string }) {
+export function WorkspaceCard({ className = "" }: { className?: string }) {
   return (
     <div className={`op-ember flex flex-col gap-4 rounded-[24px] p-5 sm:p-6 ${className}`}>
       <div className="flex items-center justify-between">
-        <h3 className={h3}>Yours to run</h3>
-        <span className="rounded-md border border-[rgba(255,178,122,0.4)] px-[7px] py-0.5 text-[11px] font-semibold text-[#FFB27A]">Apache 2.0</span>
+        <h3 className={h3}>Your team workspace</h3>
+        <span className="rounded-md border border-[rgba(255,178,122,0.4)] px-[7px] py-0.5 text-[11px] font-semibold text-[#FFB27A]">Team access</span>
       </div>
-      <p className="m-0 text-[14px] leading-relaxed text-[#D6CCC6]">Your server, your databases, your WhatsApp number on Meta's official Cloud API.</p>
+      <p className="m-0 text-[14px] leading-relaxed text-[#D6CCC6]">Connect multiple WhatsApp numbers and manage what each team member can access with custom roles.</p>
       <pre className="m-0 mt-auto overflow-x-auto font-mono text-[13px] leading-relaxed text-[#F5F0EC]">
-        <span className="text-[#FF9F5A]">$ </span>docker compose up -d{"\n"}
-        <span className="text-[#8A7F78]"># open localhost:3000</span>
+        <span className="text-[#FF9F5A]">Numbers</span> · WhatsApp accounts{"\n"}
+        <span className="text-[#D6CCC6]">Team</span> · People and roles
       </pre>
-      <Link to="/developers" className="flex min-h-11 items-center justify-center rounded-full bg-[#C2410C] text-sm font-semibold text-white no-underline">Setup guide</Link>
+      <Link to="/roadmap" hash="workspace" className="flex min-h-11 items-center justify-center rounded-full bg-[#C2410C] text-sm font-semibold text-white no-underline">Workspace features</Link>
     </div>
   )
 }
 
 export function StepsCard({ className = "" }: { className?: string }) {
-  const steps = ["Connect your number", "Import contacts", "Get templates approved", "Send and reply"]
+  const steps = ["Connect your number", "Import contacts", "Get templates approved", "Send a campaign"]
   return (
     <div className={`${card} flex flex-col gap-4 ${className}`}>
-      <h3 className={h3}>Live in four steps</h3>
+      <h3 className={h3}>Send your first campaign</h3>
       <ol className="m-0 flex list-none flex-col gap-2 p-0">
         {steps.map((s, i) => (
           <li key={s} className="flex items-center gap-3 rounded-2xl bg-[var(--op-panel)] px-3 py-2.5 text-[14px] font-semibold">

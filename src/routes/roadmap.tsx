@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 
-import { seo } from "@/lib/seo"
-import { SiteLayout, SoonChip, sitePrimary } from "@/components/site"
+import { LOGIN_URL, seo } from "@/lib/seo"
+import { SiteLayout, sitePrimary } from "@/components/site"
 import { Glyph, ICON, type IconName } from "@/components/site-cards"
 
 export const Route = createFileRoute("/roadmap")({
@@ -9,31 +9,29 @@ export const Route = createFileRoute("/roadmap")({
   head: () =>
     seo({
       path: "/roadmap",
-      title: "Roadmap · What's shipped and what's next | OpenPing",
+      title: "What’s available in OpenPing",
       description:
-        "See what OpenPing ships today and what's coming next: WhatsApp automation, Instagram messaging and a developer SDK for the open-source WhatsApp workspace.",
+        "Explore OpenPing’s WhatsApp campaigns, shared inbox, keyword automation, custom roles, multiple numbers and reseller branding.",
     }),
   component: Roadmap,
 })
 
-// Shipped = in the app now. Next = planned, no dates promised.
-type Item = { icon: IconName; title: string; text: string; tags: string[] }
+type Item = { id?: string; icon: IconName; title: string; text: string; tags: string[] }
 
 const SHIPPED: Item[] = [
   { icon: "campaigns", title: "Campaigns", text: "Template sends to files or picked contacts with per-recipient reports.", tags: ["Scheduling", "Pause / resume", "Daily limit"] },
-  { icon: "inbox", title: "Shared inbox", text: "Live conversations with the 24-hour reply window.", tags: ["Text", "Attachments", "Template replies", "Read ticks"] },
+  { icon: "inbox", title: "Shared inbox", text: "Follow live conversations and see when the 24-hour reply window is open.", tags: ["Conversation search", "Unread filter", "Read receipts"] },
   { icon: "contacts", title: "Contacts", text: "One shared list built from your files.", tags: ["CSV / Excel", "De-duplication", "Opt-outs"] },
   { icon: "templates", title: "Templates", text: "No-code builder kept in sync with Meta.", tags: ["Live preview", "Meta review", "Quality"] },
-  { icon: "shield", title: "Accounts", text: "Sign-in and email verification.", tags: ["Cookie sessions"] },
+  { id: "automation", icon: "flow", title: "Keyword automation", text: "Start a WhatsApp flow when a message matches a keyword. Send messages, approved templates or interactive reply buttons.", tags: ["Keyword triggers", "Template messages", "Reply buttons"] },
 ]
 
-const NEXT: Item[] = [
-  { icon: "flow", title: "Automation flows", text: "Keyword triggers, button replies, delays and hand-over to a person.", tags: [] },
-  { icon: "camera", title: "Instagram DMs", text: "Instagram conversations alongside WhatsApp in the same inbox.", tags: [] },
-  { icon: "users", title: "Team assignment", text: "Assign and resolve chats, and see who is handling what.", tags: [] },
-  { icon: "code", title: "Public API and SDK", text: "A documented API and typed SDK for your own systems.", tags: [] },
-  { icon: "mcp", title: "MCP server", text: "Let AI agents work your inbox and campaigns.", tags: [] },
-  { icon: "tag", title: "Contact insights", text: "Tags, notes, order history and growth over time.", tags: [] },
+const WORKSPACE: Omit<Item, "tags">[] = [
+  { icon: "phone", title: "Multiple WhatsApp numbers", text: "Connect multiple business numbers and use the number picker to switch between them." },
+  { icon: "users", title: "Custom roles", text: "Control which tools and WhatsApp numbers each team member can access." },
+  { icon: "tag", title: "Custom contact fields", text: "Add fields for details like plan or renewal date, map them on import, and filter your contacts by them." },
+  { icon: "layers", title: "Reseller workspaces", text: "Manage separate client workspaces and connect their WhatsApp numbers from your reseller account." },
+  { icon: "globe", title: "Reseller branding", text: "Use your own product name, logo and domain for your reseller and client workspaces once the platform admin configures them." },
 ]
 
 function Roadmap() {
@@ -41,13 +39,13 @@ function Roadmap() {
     <SiteLayout>
       <section className="grid gap-3 lg:grid-cols-12">
         <div className="flex flex-col justify-between gap-8 rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10 lg:col-span-7">
-          <span className="w-fit rounded-2xl bg-[var(--op-card)] px-3 py-1.5 text-[12px] font-semibold text-[var(--op-ink-3)] shadow-[0_0_0_1px_var(--op-line)] sm:rounded-full">Roadmap · no dates promised</span>
+          <span className="w-fit rounded-2xl bg-[var(--op-card)] px-3 py-1.5 text-[12px] font-semibold text-[var(--op-ink-3)] shadow-[0_0_0_1px_var(--op-line)] sm:rounded-full">Available today</span>
           <div>
             <h1 className="op-display m-0 text-[40px] leading-[1.04] font-bold tracking-[-0.035em] text-balance min-[400px]:text-[46px] sm:text-[58px]">
-              What's shipped, and <span className="text-[#C2410C]">what's next.</span>
+              What you can do <span className="text-[#C2410C]">with OpenPing.</span>
             </h1>
             <p className="m-0 mt-5 max-w-lg text-[17px] leading-relaxed text-[var(--op-ink-3)]">
-              If it's under Shipped, it's in the app today. Everything under Next is planned but not built yet.
+              Explore the tools for running campaigns, following conversations, automating replies and managing a team.
             </p>
           </div>
         </div>
@@ -56,14 +54,14 @@ function Roadmap() {
             <Glyph d={ICON.check} tone="white" size={38} />
             <span>
               <span className="op-display block text-[44px] leading-none font-semibold tracking-[-0.04em]">{SHIPPED.length}</span>
-              <span className="mt-1 block text-[14px] text-[var(--op-peach)]">areas shipped</span>
+              <span className="mt-1 block text-[14px] text-[var(--op-peach)]">WhatsApp tools</span>
             </span>
           </div>
           <div className="op-ember flex flex-col justify-between gap-6 rounded-[24px] p-5 sm:p-6">
             <Glyph d={ICON.flow} tone="dark" size={38} />
             <span>
-              <span className="op-display block text-[44px] leading-none font-semibold tracking-[-0.04em]">{NEXT.length}</span>
-              <span className="mt-1 block text-[14px] text-[#D6CCC6]">on the way</span>
+              <span className="op-display block text-[44px] leading-none font-semibold tracking-[-0.04em]">{WORKSPACE.length}</span>
+              <span className="mt-1 block text-[14px] text-[#D6CCC6]">workspace features</span>
             </span>
           </div>
           <a href="#shipped" className="col-span-2 flex items-center justify-between rounded-[24px] border border-[var(--op-line)] bg-[var(--op-card)] px-5 py-4 text-[15px] font-semibold text-[var(--op-ink)] no-underline hover:border-[#C2410C]">
@@ -80,11 +78,11 @@ function Roadmap() {
           <span className="flex size-7 items-center justify-center rounded-full bg-[var(--op-ok-bg)]">
             <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--op-ok)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           </span>
-          <h2 id="shipped-title" className="op-display m-0 text-[28px] font-bold tracking-[-0.02em]">Shipped</h2>
+          <h2 id="shipped-title" className="op-display m-0 text-[28px] font-bold tracking-[-0.02em]">WhatsApp tools</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SHIPPED.map((s, i) => (
-            <div key={s.title} className={`flex flex-col gap-3 rounded-[24px] border border-[var(--op-line)] bg-[var(--op-card)] p-5 sm:p-6 ${i === 0 ? "lg:col-span-2" : ""}`}>
+            <div id={s.id} key={s.title} className={`flex scroll-mt-24 flex-col gap-3 rounded-[24px] border border-[var(--op-line)] bg-[var(--op-card)] p-5 sm:p-6 ${i === 0 ? "lg:col-span-2" : ""}`}>
               <span className="flex items-center justify-between">
                 <Glyph d={ICON[s.icon]} size={40} />
                 <span className="rounded-md bg-[var(--op-ok-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--op-ok)] shadow-[inset_0_0_0_1px_var(--op-ok-line)]">Live</span>
@@ -99,13 +97,12 @@ function Roadmap() {
         </div>
       </section>
 
-      <section aria-labelledby="next-title" className="op-ember flex flex-col gap-5 rounded-[24px] p-6 sm:p-8">
+      <section id="workspace" aria-labelledby="workspace-title" className="op-ember flex scroll-mt-24 flex-col gap-5 rounded-[24px] p-6 sm:p-8">
         <div className="flex items-center gap-3">
-          <SoonChip />
-          <h2 id="next-title" className="op-display m-0 text-[28px] font-bold tracking-[-0.02em]">Next</h2>
+          <h2 id="workspace-title" className="op-display m-0 text-[28px] font-bold tracking-[-0.02em]">Workspace and reseller tools</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {NEXT.map((s) => (
+          {WORKSPACE.map((s) => (
             <div key={s.title} className="flex flex-col gap-3 rounded-[20px] bg-white/8 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
               <Glyph d={ICON[s.icon]} tone="dark" size={38} />
               <h3 className="m-0 text-[17px] font-semibold">{s.title}</h3>
@@ -117,10 +114,10 @@ function Roadmap() {
 
       <section className="flex flex-col items-stretch gap-5 rounded-[24px] bg-[var(--op-panel)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <h2 className="op-display m-0 text-[26px] leading-tight font-bold tracking-[-0.02em]">Use what's shipped today.</h2>
-          <p className="m-0 mt-1.5 text-[14px] text-[var(--op-muted)]">Self-host OpenPing and connect your WhatsApp number.</p>
+          <h2 className="op-display m-0 text-[26px] leading-tight font-bold tracking-[-0.02em]">Open your workspace.</h2>
+          <p className="m-0 mt-1.5 text-[14px] text-[var(--op-muted)]">Sign in to manage your WhatsApp numbers, campaigns and conversations.</p>
         </div>
-        <Link to="/developers" className={`${sitePrimary} flex-none`}>Setup guide</Link>
+        <a href={LOGIN_URL} className={`${sitePrimary} flex-none`}>Sign in</a>
       </section>
     </SiteLayout>
   )

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 
-import { CampaignsCard, ContactsCard, DeliveryCard, InboxCard, SelfHostCard, StepsCard, TemplatesCard } from "@/components/site-cards"
+import { CampaignsCard, ContactsCard, DeliveryCard, InboxCard, WorkspaceCard, StepsCard, TemplatesCard } from "@/components/site-cards"
 import { LOGIN_URL, SITE_URL, seo } from "@/lib/seo"
 import { SiteLayout, sitePrimary } from "@/components/site"
 
@@ -13,35 +13,34 @@ export const Route = createFileRoute("/")({
   component: Home,
 })
 
-const TITLE = "OpenPing · Open-source WhatsApp shared inbox and broadcasts"
+const TITLE = "OpenPing · WhatsApp campaigns, shared inbox and automation"
 const DESCRIPTION =
-  "Self-hosted WhatsApp workspace on the official Cloud API: template broadcasts, a shared team inbox, contact imports and delivery tracking. Apache 2.0."
+  "Manage WhatsApp campaigns, conversations, contacts, templates and keyword automations in OpenPing, using Meta's official WhatsApp Business Cloud API."
 
-// Answers to what people search before trying OpenPing. Keep every answer true to the README.
 const FAQ: [string, string][] = [
   [
     "What is OpenPing?",
-    "An open-source WhatsApp workspace for businesses. Send template broadcasts, answer customers together in a shared team inbox, import contacts and manage message templates, all on Meta's official WhatsApp Cloud API.",
+    "OpenPing is a WhatsApp workspace for businesses. Send template campaigns, view conversations in a shared inbox, manage contacts and templates, and automate keyword replies using Meta's official WhatsApp Business Cloud API.",
   ],
   [
-    "Is OpenPing free?",
-    "Yes. OpenPing is open source under the Apache 2.0 licence and you run it on your own server. Meta's own WhatsApp messaging charges still apply to your business account.",
+    "Can I manage more than one WhatsApp number?",
+    "Yes. A workspace can connect multiple WhatsApp Business numbers. Use the number picker to switch between them, subject to your role and number access.",
   ],
   [
     "Does it use the official WhatsApp Business API?",
-    "Yes. OpenPing talks to the WhatsApp Business Cloud API from Meta, not WhatsApp Web, so broadcasts use Meta-approved templates and delivery and read receipts come from Meta's own webhooks.",
+    "Yes. OpenPing sends campaigns through Meta's WhatsApp Business Cloud API using approved templates. Delivery and read updates come from Meta's webhooks.",
   ],
   [
     "What do I need to get started?",
-    "A server with Docker, a WhatsApp Business Account with a phone number in Meta, and an HTTPS address Meta can send webhooks to. After you sign up, onboarding walks you through the Meta credentials.",
+    "Sign in to your OpenPing workspace. If you manage the WhatsApp connection, have your WhatsApp Business Account, phone number and Meta app credentials ready. If your provider manages it, they connect the number for you.",
   ],
   [
-    "Where is my data stored?",
-    "On your own server, in your own PostgreSQL, ClickHouse and Redis databases. Contacts and message history never pass through a third-party service besides Meta.",
+    "Can I automate common replies?",
+    "Yes. Create a flow that starts when an incoming WhatsApp message matches a keyword. A flow can send messages or approved templates and use reply buttons to offer choices.",
   ],
   [
     "Can I import my existing contacts?",
-    "Yes. Upload a CSV or Excel (.xlsx) file, map its columns, and OpenPing imports the rows in the background, removes duplicate phone numbers and opts out anyone who replies STOP.",
+    "Yes. Upload a CSV or Excel (.xlsx) file, map its columns, and OpenPing imports the rows in the background and deduplicates contacts by phone number.",
   ],
 ]
 
@@ -69,17 +68,16 @@ const STRUCTURED_DATA = {
       url: SITE_URL,
       description: DESCRIPTION,
       applicationCategory: "BusinessApplication",
-      operatingSystem: "Linux, macOS, Windows (Docker)",
       image: `${SITE_URL}/og-image.png`,
-      license: "https://www.apache.org/licenses/LICENSE-2.0",
       featureList: [
         "WhatsApp template broadcasts with scheduling",
         "Shared team inbox with live updates",
         "CSV and Excel contact imports with opt-out handling",
         "Template builder with Meta approval",
         "Delivery reports from WhatsApp Cloud API webhooks",
+        "Keyword-triggered WhatsApp automation",
+        "Multiple WhatsApp numbers and team permissions",
       ],
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
@@ -91,14 +89,14 @@ function Home() {
       <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-12">
         <div className="flex flex-col justify-between gap-8 rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10 md:col-span-2 lg:col-span-7">
           <span className="w-fit rounded-2xl bg-[var(--op-card)] px-3 py-1.5 text-[12px] font-semibold text-[var(--op-ink-3)] shadow-[0_0_0_1px_var(--op-line)] sm:rounded-full">
-            Self-hosted · Official WhatsApp Cloud API
+            Built on the official WhatsApp Business Cloud API
           </span>
           <div>
             <h1 className="op-display m-0 text-[40px] leading-[1.04] font-bold tracking-[-0.035em] text-balance min-[400px]:text-[46px] sm:text-[64px]">
               Every WhatsApp conversation, <span className="text-[#C2410C]">in one place.</span>
             </h1>
             <p className="m-0 mt-5 max-w-lg text-[17px] leading-relaxed text-[var(--op-ink-3)]">
-              Campaigns, a shared inbox, contacts and templates in one workspace you run yourself.
+              Send campaigns, follow customer conversations, and automate replies from one WhatsApp workspace.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -106,7 +104,7 @@ function Home() {
               <span className="-ml-3 flex size-8 items-center justify-center rounded-full bg-white/18">
                 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--op-card)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </span>
-              Self-host OpenPing
+              Connect WhatsApp
             </Link>
             <a href={LOGIN_URL} className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-[var(--op-rust)] px-6 text-[15px] font-semibold text-[var(--op-rust)] no-underline hover:bg-[var(--op-peach-2)]">
               Sign in
@@ -128,7 +126,7 @@ function Home() {
         <h2 className="sr-only">Getting started</h2>
         <TemplatesCard className="lg:col-span-4" />
         <StepsCard className="lg:col-span-4" />
-        <SelfHostCard className="md:col-span-2 lg:col-span-4" />
+        <WorkspaceCard className="md:col-span-2 lg:col-span-4" />
       </section>
 
       <section className="rounded-[24px] bg-[var(--op-panel)] p-6 sm:p-10">
@@ -150,11 +148,11 @@ function Home() {
       <section className="op-ember flex flex-col items-stretch gap-6 rounded-[24px] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div>
           <h2 className="op-display m-0 text-[28px] leading-tight font-bold tracking-[-0.02em] sm:text-[40px]">
-            Automation, Instagram and an SDK <span className="text-[#FFB27A]">are next.</span>
+            Build WhatsApp flows <span className="text-[#FFB27A]">with keyword triggers.</span>
           </h2>
-          <p className="m-0 mt-2 text-[15px] text-[#D6CCC6]">See what's shipped and what's coming.</p>
+          <p className="m-0 mt-2 text-[15px] text-[#D6CCC6]">Set up automatic responses for common questions like pricing or opening hours.</p>
         </div>
-        <Link to="/roadmap" className="inline-flex min-h-12 flex-none items-center justify-center rounded-full bg-[var(--op-card)] px-6 text-[15px] font-semibold text-[var(--op-ink)] no-underline">Roadmap</Link>
+        <Link to="/roadmap" hash="automation" className="inline-flex min-h-12 flex-none items-center justify-center rounded-full bg-[var(--op-card)] px-6 text-[15px] font-semibold text-[var(--op-ink)] no-underline">Explore automation</Link>
       </section>
     </SiteLayout>
   )
